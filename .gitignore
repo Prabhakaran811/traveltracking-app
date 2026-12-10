@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.npm-cache/
+.gradle-build/
+android/local.properties
+android/.gradle/
+android/**/build/
+*.jks
+*.keystore
+android
