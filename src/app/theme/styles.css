@@ -1,8 +1,9 @@
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 :root {
-  --navy: #082c5c;
-  --blue: #064ba7;
+  --navy: #0a2d62;
+  --blue: #0956b5;
+  --header-blue: #083776;
   --ink: #172b4d;
   --muted: #52647b;
   --line: #d5e5f8;
@@ -22,9 +23,7 @@ body {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 90% 0, #cfe5ff 0, transparent 50%),
-    linear-gradient(145deg, #f6fbff, #e8f2ff);
+  background: #edf4ff;
   overflow: hidden;
 }
 .app-bar {
@@ -32,9 +31,22 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: calc(10px + env(safe-area-inset-top)) 22px 10px;
+  padding: calc(6px + env(safe-area-inset-top)) 18px 6px;
   min-height: 54px;
-  color: var(--navy);
+  color: white;
+  background: var(--header-blue);
+}
+.app-brand {
+  margin-right: auto;
+  color: white;
+  text-decoration: none;
+  font-size: 1.12rem;
+  font-weight: 780;
+  white-space: nowrap;
+}
+.app-bar .language-button {
+  color: white;
+  background: #ffffff22;
 }
 .small-brand,
 .eyebrow {
@@ -135,8 +147,8 @@ p {
 .glass,
 .sheet {
   border: 1px solid var(--line);
-  border-radius: 24px;
-  background: #ffffffc9;
+  border-radius: 16px;
+  background: white;
   padding: 17px;
   box-shadow: 0 7px 22px #082c5c0a;
   display: grid;
@@ -180,6 +192,153 @@ p {
 .stats span {
   font-size: 0.75rem;
   color: var(--muted);
+}
+.driver-home {
+  --screen-gutter: 20px;
+  gap: 12px;
+  padding-top: 0;
+}
+.driver-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--screen-gutter));
+  padding: 16px var(--screen-gutter) 42px;
+  color: #edf5ff;
+  background: linear-gradient(155deg, var(--header-blue) 22%, #0a54aa);
+  border-radius: 0 0 24px 24px;
+}
+.driver-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  background: white;
+  color: var(--blue);
+  border-radius: 50%;
+  font-size: 1.45rem;
+}
+.driver-identity {
+  flex: 1 1 125px;
+  min-width: 0;
+}
+.driver-identity h1 {
+  color: white;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.02em;
+}
+.driver-identity p {
+  font-size: 0.78rem;
+}
+.registration-pill {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: white;
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.dashboard-stats {
+  z-index: 0;
+  margin-top: -36px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 12px 0;
+}
+.dashboard-stats > div {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+  padding: 4px 8px;
+}
+.dashboard-stats > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.dashboard-stats ion-icon,
+.driver-action ion-icon {
+  color: var(--blue);
+  font-size: 1.35rem;
+}
+.dashboard-stats span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.dashboard-stats strong {
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+.dashboard-stats small {
+  font-size: 0.75rem;
+}
+.driver-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.driver-action {
+  min-height: 80px;
+  justify-items: center;
+  align-content: center;
+  padding: 10px;
+  gap: 7px;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 720;
+  text-align: center;
+  text-decoration: none;
+}
+.dashboard-panel h2,
+.vehicle-line,
+.record-tail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vehicle-line > ion-icon {
+  padding: 8px;
+  background: #e9f2ff;
+  border-radius: 9px;
+  color: var(--blue);
+  font-size: 1.25rem;
+}
+.record-tail {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.dashboard-panel .record:last-child {
+  border-bottom: 0;
+}
+.auth-brand {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px 14px 18px;
+  background: linear-gradient(155deg, var(--header-blue), #0a54aa);
+  border-radius: 20px;
+}
+.auth-brand .language-button {
+  justify-self: end;
+  color: white;
+  background: #ffffff22;
+}
+.auth-logo {
+  width: min(100%, 265px);
+  padding: 8px;
+  border-radius: 14px;
+  background: white;
+}
+.auth-logo img {
+  display: block;
+  width: 100%;
+  height: 126px;
+  object-fit: contain;
 }
 .form {
   gap: 13px;
@@ -308,19 +467,17 @@ button:disabled {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   align-self: center;
-  width: min(calc(100% - 28px), 505px);
-  margin: 5px 14px calc(10px + env(safe-area-inset-bottom));
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #ffffffed;
-  box-shadow: 0 5px 22px #082c5c13;
+  width: 100%;
+  padding: 4px max(6px, calc((100% - 540px) / 2))
+    calc(4px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: white;
 }
 .bottom-nav a {
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 0;
+  gap: 4px;
   min-height: 52px;
   border-radius: 15px;
   color: var(--muted);
@@ -328,9 +485,8 @@ button:disabled {
   text-decoration: none;
   font-weight: 750;
 }
-.bottom-nav span {
-  font-size: 1.3rem;
-  line-height: 1.12;
+.bottom-nav ion-icon {
+  font-size: 1.22rem;
 }
 .bottom-nav .selected {
   background: #e5f0ff;

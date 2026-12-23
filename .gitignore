@@ -8,4 +8,9 @@ android/.gradle/
 android/**/build/
 *.jks
 *.keystore
-android
+android/.idea/
+android/**/google-services.json
+android/**/keystore.properties
+android/**/key.properties
+android/**/*.p12
+android/**/*.pem

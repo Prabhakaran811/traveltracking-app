@@ -3,6 +3,13 @@ import { Injectable, signal } from "@angular/core";
 const tamil: Record<string, string> = {
   Home: "முகப்பு",
   Trips: "பயணங்கள்",
+  Fuel: "எரிபொருள்",
+  Driver: "ஓட்டுநர்",
+  "Assigned vehicle": "ஒதுக்கப்பட்ட வாகனம்",
+  "GPS route recording": "GPS பாதை பதிவு செய்யப்படுகிறது",
+  "GPS tracking starting": "GPS கண்காணிப்பு தொடங்குகிறது",
+  "GPS is recorded during your trip, including while the screen is locked.":
+    "திரை பூட்டப்பட்டிருந்தாலும் பயணத்தின் போது GPS பாதை பதிவு செய்யப்படும்.",
   History: "வரலாறு",
   Profile: "சுயவிவரம்",
   Connected: "இணையம் உள்ளது",

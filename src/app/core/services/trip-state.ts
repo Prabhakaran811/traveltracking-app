@@ -38,6 +38,8 @@ export class TripState {
     this.snapshot().trips.find(
       (trip) =>
         !trip.end &&
+        trip.authoritative?.status !== "COMPLETED" &&
+        trip.authoritative?.status !== "CANCELLED" &&
         (trip.start || trip.authoritative?.status === "IN_PROGRESS"),
     ),
   );

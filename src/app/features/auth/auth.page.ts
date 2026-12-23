@@ -8,15 +8,22 @@ import { SessionService } from "../../core/auth/session.service";
   standalone: true,
   imports: [ReactiveFormsModule],
   template: ` <main class="auth-page">
-    <div class="brand-mark">
-      <img src="branding/vt-holidays-logo.jpeg" alt="VT Holidays" />
-    </div>
-    <p class="eyebrow">
-      VT HOLIDAYS · TOURS AND TRAVELS
-      <button class="language-button" type="button" (click)="lang.toggle()">
+    <div class="auth-brand">
+      <button
+        class="language-button"
+        type="button"
+        (click)="lang.toggle()"
+        aria-label="Switch language"
+      >
         {{ lang.language() === "en" ? "தமிழ்" : "English" }}
       </button>
-    </p>
+      <div class="auth-logo">
+        <img
+          src="branding/vt-holidays-logo.jpeg"
+          alt="VT Holidays Tours and Travels"
+        />
+      </div>
+    </div>
     @if (auth.state() === "password-change" || router.url === "/password") {
       <h1>{{ lang.text("Change password") }}</h1>
       <p class="muted">Choose a new password to continue securely.</p>

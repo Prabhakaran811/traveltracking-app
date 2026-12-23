@@ -10,20 +10,28 @@ import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Keyboard } from "@capacitor/keyboard";
-import { IonApp } from "@ionic/angular/standalone";
+import { IonApp, IonIcon } from "@ionic/angular/standalone";
+import {
+  calendarOutline,
+  carSportOutline,
+  homeOutline,
+  personCircleOutline,
+  waterOutline,
+} from "ionicons/icons";
 import { SessionService } from "../../core/auth/session.service";
 import { TripState } from "../../core/services/trip-state";
 import { FuelState } from "../../core/services/fuel-state";
+import { TrackingState } from "../../core/services/tracking-state";
 
 @Component({
   selector: "vt-app",
   standalone: true,
-  imports: [IonApp, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [IonApp, IonIcon, RouterOutlet, RouterLink, RouterLinkActive],
   template: ` <ion-app
     ><div class="app-frame">
       @if (auth.state() === "ready") {
         <header class="app-bar">
-          <span class="small-brand">VT HOLIDAYS</span
+          <a routerLink="/" class="app-brand">VT Holidays</a
           ><button
             class="language-button"
             (click)="lang.toggle()"
@@ -43,19 +51,43 @@ import { FuelState } from "../../core/services/fuel-state";
             routerLink="/"
             routerLinkActive="selected"
             [routerLinkActiveOptions]="{ exact: true }"
-            ><span aria-hidden="true">⌂</span>{{ lang.text("Home") }}</a
+            ariaCurrentWhenActive="page"
+            ><ion-icon [icon]="icons.homeOutline" aria-hidden="true" />{{
+              lang.text("Home")
+            }}</a
           >
-          <a routerLink="/trips" routerLinkActive="selected"
-            ><span aria-hidden="true">↗</span>{{ lang.text("Trips") }}</a
+          <a
+            routerLink="/trips"
+            routerLinkActive="selected"
+            ariaCurrentWhenActive="page"
+            ><ion-icon [icon]="icons.carSportOutline" aria-hidden="true" />{{
+              lang.text("Trips")
+            }}</a
           >
-          <a routerLink="/history" routerLinkActive="selected"
-            ><span aria-hidden="true">≡</span>{{ lang.text("History") }}</a
+          <a
+            routerLink="/history"
+            routerLinkActive="selected"
+            ariaCurrentWhenActive="page"
+            ><ion-icon [icon]="icons.calendarOutline" aria-hidden="true" />{{
+              lang.text("History")
+            }}</a
           >
-          <a routerLink="/fuel" routerLinkActive="selected"
-            ><span aria-hidden="true">⛽</span>Fuel</a
+          <a
+            routerLink="/fuel"
+            routerLinkActive="selected"
+            ariaCurrentWhenActive="page"
+            ><ion-icon [icon]="icons.waterOutline" aria-hidden="true" />{{
+              lang.text("Fuel")
+            }}</a
           >
-          <a routerLink="/profile" routerLinkActive="selected"
-            ><span aria-hidden="true">◉</span>{{ lang.text("Profile") }}</a
+          <a
+            routerLink="/profile"
+            routerLinkActive="selected"
+            ariaCurrentWhenActive="page"
+            ><ion-icon
+              [icon]="icons.personCircleOutline"
+              aria-hidden="true"
+            />{{ lang.text("Profile") }}</a
           >
         </nav>
       }
@@ -64,9 +96,17 @@ import { FuelState } from "../../core/services/fuel-state";
 })
 export class AppComponent {
   readonly lang = inject(LanguageService);
+  readonly icons = {
+    calendarOutline,
+    carSportOutline,
+    homeOutline,
+    personCircleOutline,
+    waterOutline,
+  };
   readonly auth = inject(SessionService);
   readonly trips = inject(TripState);
   private readonly fuel = inject(FuelState);
+  readonly tracking = inject(TrackingState);
   private readonly router = inject(Router);
 
   constructor() {
@@ -87,7 +127,15 @@ export class AppComponent {
       void App.addListener("appStateChange", ({ isActive }) => {
         if (isActive) void this.fuel.sync().catch(() => undefined);
       });
-      void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
+      effect(() => {
+        const signedIn = this.auth.state() === "ready";
+        void StatusBar.setStyle({
+          style: signedIn ? Style.Dark : Style.Light,
+        }).catch(() => undefined);
+        void StatusBar.setBackgroundColor({
+          color: signedIn ? "#083776" : "#edf4ff",
+        }).catch(() => undefined);
+      });
       void Keyboard.addListener("keyboardWillShow", () =>
         document.body.classList.add("keyboard-open"),
       );

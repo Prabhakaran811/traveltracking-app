@@ -20,6 +20,7 @@ import type {
   TripType,
 } from "../../core/models/trip";
 import { TripState } from "../../core/services/trip-state";
+import { TrackingState } from "../../core/services/tracking-state";
 import { LocationService } from "../../core/services/location.service";
 import {
   durationLabel,
@@ -33,6 +34,15 @@ import {
   imports: [ReactiveFormsModule, RouterLink, IonModal],
   template: ` <main class="screen">
     <p class="eyebrow">TRIP CAPTURE</p>
+    @if (!state.active() && !success()) {
+      <p class="muted">
+        {{
+          lang.text(
+            "GPS is recorded during your trip, including while the screen is locked."
+          )
+        }}
+      </p>
+    }
     @if (success(); as done) {
       <h1>{{ lang.text("Trip saved") }}</h1>
       <section class="glass">
@@ -60,7 +70,24 @@ import {
         </p>
         <p>Start odometer · {{ startKm(trip) }} km</p>
         <strong class="timer">{{ duration(elapsedSeconds(trip)) }}</strong>
+        <p>
+          {{
+            lang.text(
+              tracking.recording()
+                ? "GPS route recording"
+                : "GPS tracking starting"
+            )
+          }}
+        </p>
       </section>
+      @if (tracking.issue()) {
+        <p class="notice">
+          {{ tracking.issue() }}
+          <button class="link" (click)="tracking.refresh()">
+            {{ lang.text("Retry location") }}
+          </button>
+        </p>
+      }
       @if (!ending()) {
         <button type="button" class="primary" (click)="beginEnd()">
           {{ lang.text("End trip") }}
@@ -213,8 +240,9 @@ import {
           /></label>
           @for (customer of choices(); track customer.id) {
             <button class="record" (click)="choose(customer)">
-              <strong>{{ customer.companyName }}</strong
-              ><small>{{ customer.branchName ?? customer.city }}</small>
+              <strong>{{ customer.companyName }}</strong><small>{{
+                customer.branchName ?? customer.city
+              }}</small>
             </button>
           } @empty {
             <p class="muted">No matching authorized customers.</p>
@@ -252,6 +280,7 @@ import {
   </main>`,
 })
 export class TripsPage {
+  readonly tracking = inject(TrackingState);
   readonly lang = inject(LanguageService);
   readonly state = inject(TripState);
   private readonly gps = inject(LocationService);
